@@ -9837,7 +9837,7 @@ int EQ2Emu_lua_StartHeroicOpportunity(lua_State* state) {
 	if (ho) {
 		ho->SetTarget(target->GetID());
 		if (((Entity*)caster)->GetGroupMemberInfo()) {
-			if (caster->GetZone()->GetSpellProcess()->AddHO(client, ho)) {
+			if (caster->GetZone()->GetSpellProcess()->AddHO(((Entity*)caster)->GetGroupMemberInfo()->group_id, ho)) {
 				world.GetGroupManager()->GroupLock(__FUNCTION__, __LINE__);
 
 				deque<GroupMemberInfo*>::iterator itr;
