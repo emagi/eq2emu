@@ -9833,6 +9833,15 @@ int EQ2Emu_lua_StartHeroicOpportunity(lua_State* state) {
 		return 0;
 	}
 
+	// A heal or buff leaves a friendly target selected: start the HO on that target's target instead.
+	if (!target->IsNPC() && target->GetTarget())
+		target = target->GetTarget();
+
+	if (!target->IsNPC() || target->IsPet() || !target->Alive() || !target->GetAttackable()) {
+		client->SimpleMessage(CHANNEL_COLOR_RED, "You must target an enemy to start a heroic opportunity.");
+		return 0;
+	}
+
 	HeroicOP* ho = master_ho_list.GetHeroicOP(class_id);
 	if (ho) {
 		ho->SetTarget(target->GetID());
