@@ -2857,7 +2857,7 @@ void ZoneServer::AddLoot(NPC* npc, Spawn* killer, GroupLootMethod loot_method, i
 			//chancetally += table->lootdrop_probability;
 			int maxchance = 0;
 			if (table) {
-				maxchance = table->maxlootitems;
+				maxchance = table->maxlootitems > 0 ? table->maxlootitems : 1; // 0 = no item cap, still one roll
 				for (numberchances; numberchances <= maxchance; numberchances++) {
 					chancetable = static_cast <float> (rand()) / (static_cast <float> (RAND_MAX / 100));
 					//LogWrite(PLAYER__DEBUG, 0, "Player", "Table Chance: '%f'", chancetable);
